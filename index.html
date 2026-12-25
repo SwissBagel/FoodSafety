@@ -902,7 +902,7 @@ const FOODS = [
   {cat:"Cold & Raw",short:"🥗 Meat Salad",name:"🥗 Salads (with meat/eggs)",fridge:"1–2 days",freezer:"Don't freeze",reheat:"N/A",tip:"Chicken salad, tuna salad, and egg salad are high-risk. The mayo isn't the problem — it's the protein. Use within 1–2 days."},
   {cat:"Cold & Raw",short:"🍣 Sushi",name:"🍣 Sushi & Raw Fish",fridge:"24 hours max",freezer:"Don't freeze (prepared)",reheat:"N/A",tip:"Sushi is a same-day food. After 24 hours in the fridge, discard regardless of appearance or smell."},
   {cat:"Cold & Raw",short:"🫐 Berries",name:"🫐 Fresh Berries",fridge:"3–7 days",freezer:"8–12 months",reheat:"N/A",tip:"Don't wash until ready to eat — moisture accelerates mold. Strawberries last 3–5 days, blueberries up to 7. Toss any berries with visible mold — spores spread to neighbors."},
-  {cat:"Cold & Raw",short:"🥤 Smoothies",name:"🥤 Bottled Smoothies (pasteurized, e.g. Naked)",fridge:"Up to 7 days after opening",freezer:"8–12 months (leave room in the bottle)",reheat:"N/A",tip:"Keep refrigerated even before opening, and go by the date on the bottle until you open it. Once opened, finish within 7 days. An opened bottle left out follows the 2-hour rule (1 hour above 90°F). Drinking straight from the bottle adds bacteria from your mouth, so pour into a glass if it will last several days. Discard if it tastes fizzy or sour, smells yeasty, or the bottle bulges. Shake well — separation is normal."},
+  {cat:"Cold & Raw",short:"🥤 Smoothies",name:"🥤 Bottled Smoothies (pasteurized, e.g. Naked)",fridge:"Up to 7 days after opening",freezer:"8–12 months (leave room in the bottle)",reheat:"N/A",tip:"Keep refrigerated even before opening, and go by the date on the bottle until you open it. Once opened, finish within 7 days. Drinking straight from the bottle adds bacteria from your mouth, so pour into a glass if it will last several days. Discard if it tastes fizzy or sour, smells yeasty, or the bottle bulges. Shake well — separation is normal.",travel:"<strong>Plane or road trip, no fridge?</strong> Once opened, drink it within 2 hours, or 1 hour if it's above 90°F, like a hot car. Sipping some and saving the rest for later only works in a cooler with ice that keeps it at 40°F or colder. If it's been out longer, toss it. Unopened bottles need to stay cold too, so don't leave them in a warm car."},
   {cat:"Dairy & Baked Goods",short:"🧀 Queso & Dips",name:"🧀 Queso Blanco & Nacho Cheese Dips",fridge:"3–4 days",freezer:"2–3 months",reheat:"165°F throughout",tip:"Cheese dips cool fast in a bowl and enter the danger zone quickly. Refrigerate within 2 hours of serving. Reheat to 165°F — don't just warm it up. Slow cooker or stovetop works best for even reheating."},
   {cat:"Dairy & Baked Goods",short:"🧀 Soft Cheese",name:"🧀 Soft Cheese (brie, ricotta)",fridge:"1–2 weeks",freezer:"Don't freeze",reheat:"N/A",tip:"Soft cheeses support Listeria growth even when refrigerated. Discard if mold appears — don't just cut it off."},
   {cat:"Dairy & Baked Goods",short:"🧀 Hard Cheese",name:"🧀 Hard Cheese (cheddar, parmesan)",fridge:"3–4 weeks",freezer:"6–8 months",reheat:"N/A",tip:"Hard cheeses are low-moisture and resist bacteria. If mold appears, cut 1 inch around and below — the rest is safe."},
@@ -1175,6 +1175,7 @@ function buildLookup(){
       </div>
     </div>
     <div class="lookup-reheat">💡 <strong>Tip:</strong> ${convTipTemps(f.tip)}</div>
+    ${f.travel ? `<div class="lookup-reheat">✈️ <span>${convTipTemps(f.travel)}</span></div>` : ""}
     ${f.short.includes("Soups") || f.short.includes("Rice") ? `<div class="batch-tip">
       <button class="batch-toggle" id="batchToggle" onclick="toggleBatch()">
         🍲 Making a large batch? Important cooling info
@@ -1493,7 +1494,7 @@ draw();
 </style>
 <script>
 (function(){
-  var APP_VERSION='v2';
+  var APP_VERSION='v3';
   document.getElementById('appVer').textContent=APP_VERSION;
   function check(){
     fetch('version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
