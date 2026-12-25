@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Thermal Inactivation of Foodborne Pathogens</title>
+<meta name="apple-mobile-web-app-title" content="Food Safety">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0B0D14">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
   *{margin:0;padding:0;box-sizing:border-box}
@@ -1473,6 +1479,29 @@ function toggleTextSize(){
 function toggleSources(){const t=document.getElementById("srcToggle"),b=document.getElementById("srcBody");t.classList.toggle("open");b.classList.toggle("open")}
 
 draw();
+</script>
+<footer class="app-ver">Version <span id="appVer"></span></footer>
+<div id="updBanner" class="upd" role="status" hidden><span>New version available</span><button type="button" onclick="location.reload()">Reload</button></div>
+<style>
+.app-ver{text-align:center;font-size:12px;color:var(--text3);padding:24px 12px 8px}
+.upd{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;background:#E63946;color:#fff;padding:10px 10px 10px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:14px;max-width:calc(100vw - 24px)}
+.upd[hidden]{display:none}
+.upd button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:8px 14px;background:#fff;color:#B3202C;cursor:pointer}
+@media print{.app-ver,.upd{display:none!important}}
+</style>
+<script>
+(function(){
+  var APP_VERSION='v1';
+  document.getElementById('appVer').textContent=APP_VERSION;
+  function check(){
+    fetch('version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(j&&j.version&&j.version!==APP_VERSION)document.getElementById('updBanner').hidden=false;
+    }).catch(function(){});
+  }
+  check();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+  setInterval(function(){if(!document.hidden)check()},5*60*1000);
+})();
 </script>
 </body>
 </html>
