@@ -482,6 +482,7 @@
         <div class="source-item">USDA FSIS. <strong>"Leftovers and Food Safety" Fact Sheet.</strong> Consumer guidance on cooling, storing, and reheating leftovers safely.</div>
         <div class="source-item">USDA FSIS. <strong>FoodKeeper App — Beverages: Juice.</strong> Refrigerated and frozen storage times for commercially packaged, pasteurized juice. Naked Juice Company consumer guidance: refrigerated smoothies are good for up to 7 days after opening and should not be drunk after several hours unrefrigerated.</div>
         <div class="source-item">The Coca-Cola Company (Minute Maid). <strong>"How do I interpret the 'best if used by' date?"</strong> After mixing frozen juice concentrate, keep it cold in the refrigerator and drink it within five days. StillTasty: prepared juice from concentrate keeps 5–7 days refrigerated.</div>
+        <div class="source-item">University of Maine Cooperative Extension. <strong>"Keeping Pies Safe"</strong> (2023), and Iowa State University Extension, <strong>AnswerLine: "Pie Storage"</strong>, based on USDA guidance. Fruit pies made with sugar: up to 2 days at room temperature, 2 more days refrigerated, freeze up to 4 months. Pumpkin, pecan and other egg pies: refrigerate up to 4 days, freeze up to 2 months. Custard, cream, chiffon and fresh fruit pies: refrigerate up to 4 days; do not freeze well.</div>
         <div class="source-item">Sourri, P. et al. (2022). <strong>"Fruit Juice Spoilage by Alicyclobacillus: Detection and Control Methods — A Comprehensive Review."</strong> <em>Foods</em>, 11(5), 747. Yeasts are the main spoilage organisms in fruit juice (CO₂, alcohol, off-odors); lactic acid bacteria cause buttermilk-like off-flavors; low pH limits pathogen growth.</div>
       </div>
       <div class="source-group">
@@ -911,6 +912,9 @@ const FOODS = [
   {cat:"Dairy & Baked Goods",short:"🧀 Hard Cheese",name:"🧀 Hard Cheese (cheddar, parmesan)",fridge:"3–4 weeks",freezer:"6–8 months",reheat:"N/A",tip:"Hard cheeses are low-moisture and resist bacteria. If mold appears, cut 1 inch around and below — the rest is safe."},
   {cat:"Dairy & Baked Goods",short:"🍪 Cookies",name:"🍪 Cookies & Baked Goods",fridge:"1–2 weeks",freezer:"3–6 months",reheat:"N/A — optional warm-up",tip:"Most baked goods are low-moisture and shelf-stable for days at room temp. Refrigerate items with cream, custard, or cream cheese frosting."},
   {cat:"Dairy & Baked Goods",short:"🎂 Cakes",name:"🎂 Cakes with Frosting",fridge:"3–5 days",freezer:"2–4 months",reheat:"N/A",tip:"Buttercream and fondant cakes are fine at room temp for 1–2 days. Cream cheese or whipped cream frosting must be refrigerated."},
+  {cat:"Dairy & Baked Goods",short:"🥧 Fruit Pies",name:"🥧 Fruit Pies (apple, cherry, berry)",fridge:"2 more days after up to 2 days on the counter",freezer:"Up to 4 months",reheat:"N/A — optional warm-up",tip:"Fruit pies made with sugar can sit loosely covered on the counter for up to 2 days, because the sugar and fruit acid slow bacteria. After that, refrigerate for up to 2 more days. Pies made with sugar substitutes, or with any egg, cream, milk or cream cheese in the filling, belong in the fridge from the start. To freeze, freeze it uncovered until solid, then wrap well. Thaw in the fridge."},
+  {cat:"Dairy & Baked Goods",short:"🎃 Pumpkin & Pecan",name:"🎃 Pumpkin, Pecan & Other Egg Pies",fridge:"Up to 4 days",freezer:"Up to 2 months (crust may get soggy)",reheat:"N/A — optional warm-up",tip:"Egg fillings can grow bacteria, so refrigerate within 2 hours of cooling or serving. This includes sweet potato pie. Don't leave a homemade pumpkin or pecan pie on the counter overnight. Store-bought pies sold unrefrigerated may contain preservatives, so follow the package. Thaw frozen pies in the fridge; the filling may separate a little."},
+  {cat:"Dairy & Baked Goods",short:"🍮 Cream & Custard",name:"🍮 Cream, Custard, Chiffon & Meringue Pies",fridge:"Up to 4 days",freezer:"Don't freeze",reheat:"N/A",tip:"Keep these refrigerated from the moment they're made until you serve them, and put leftovers back within 2 hours. This also covers fresh-fruit pies with uncooked fruit, like strawberry. They don't freeze well: the filling weeps and turns watery."},
 ];
 
 let currentFood = 0;
@@ -1498,7 +1502,7 @@ draw();
 </style>
 <script>
 (function(){
-  var APP_VERSION='v6';
+  var APP_VERSION='v7';
   document.getElementById('appVer').textContent=APP_VERSION;
   function check(){
     fetch('version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
